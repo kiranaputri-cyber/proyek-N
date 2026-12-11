@@ -1,0 +1,143 @@
+:root {
+  --midnight-navy: #070E1C;
+  --galaxy-blue: #10203B;
+  --silver-blue: #93B4D8;
+  --ice-white: #F2F6FC;
+  --champagne: #E6CFA8;
+  --soft-blue: #6B9AC4;
+  --soft-blue-hover: #84B0D8;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: radial-gradient(circle at 75% 18%, #13284A 0%, var(--midnight-navy) 58%, #040811 100%);
+  color: var(--ice-white);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.font-serif-ed {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+.text-champagne {
+  color: var(--champagne);
+}
+
+.text-silver-blue {
+  color: var(--silver-blue);
+}
+
+/* Bintang & Sparkle Putih + Silver */
+.star-sparkle {
+  position: fixed;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  animation: starTwinkle var(--dur) ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.3);
+  }
+}
+
+/* Sparkle Jatuh ala Konfeti Setelah Ngisi Wishes */
+.wish-sparkle-fall {
+  position: fixed;
+  top: -18px;
+  pointer-events: none;
+  z-index: 45;
+  border-radius: 9999px;
+  animation: wishSparkleDrop var(--fall-dur) linear forwards;
+}
+
+@keyframes wishSparkleDrop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--drift-x), 106vh, 0) rotate(540deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Bulan Kecil */
+.crescent-moon {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  box-shadow: -11px 7px 0 0 var(--champagne);
+  filter: drop-shadow(0 0 14px rgba(230, 207, 168, 0.35));
+  transform: rotate(-14deg);
+}
+
+/* Tombol Soft Blue */
+.btn-soft-blue {
+  background-color: rgba(107, 154, 196, 0.22);
+  border: 1px solid rgba(147, 180, 216, 0.58);
+  color: var(--ice-white);
+  transition: all 0.25s ease;
+}
+
+.btn-soft-blue:hover,
+.btn-soft-blue:active {
+  background-color: var(--soft-blue-hover);
+  border-color: var(--ice-white);
+  color: #060C18;
+}
+
+.galaxy-card {
+  background: linear-gradient(160deg, rgba(16, 32, 59, 0.88) 0%, rgba(8, 16, 31, 0.94) 100%);
+  border: 1px solid rgba(147, 180, 216, 0.2);
+  box-shadow: 0 16px 38px rgba(2, 6, 15, 0.5);
+}
+
+.flee-btn {
+  transition: transform 0.15s ease-out;
+}
+
+@keyframes popFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pop-fade {
+  animation: popFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
